@@ -832,6 +832,9 @@ body.zcSetOpen #oc{display:none}
 .zcSetSection h4{font-size:16px;font-weight:700;margin-bottom:6px}
 .zcSetSection .zcSub{font-size:12.5px;color:var(--t2);margin-bottom:16px}
 
+.zcSetNavHead{display:flex;align-items:center;gap:9px;padding:2px 8px 14px;font-size:13px;font-weight:700}
+.zcSetNavHead img{width:26px;height:26px;display:block}
+
 /* Demo placeholder for settings sections without backend support */
 .zcDemo{border:1px dashed var(--bd2);border-radius:var(--rS);padding:16px;color:var(--t3);font-size:12.5px;line-height:1.7}
 
@@ -4049,6 +4052,8 @@ document.getElementById('ocMode').addEventListener('change',function(){
 			});
 		}
 	};
+	/* Bridge for the v4 design layer (settings shell, models section) */
+	window.ZC={api:api,loadP:loadP,toggleFavModel:toggleFavModel,getProviders:function(){return _providersCache},getFavs:function(){return favModels}};
 })();
 // ===== Header overflow: collapse icons into "more" dropdown =====
 (function(){
@@ -7092,7 +7097,7 @@ function zcActRow(label,btnLabel,fn){
 /* Models section: rows from the providers cache, toggles map to favorites */
 function zcRenderModels(box){
   box.innerHTML="";
-  var data=window._providersCache||null;
+  var data=(window.ZC&&window.ZC.getProviders())||null;
   if(!data){box.appendChild(zcDemoBox("Loading models..."));return;}
   var any=false;
   data.forEach(function(p){
@@ -7109,15 +7114,23 @@ function zcRenderModels(box){
       info.appendChild(nm);info.appendChild(pv);row.appendChild(info);
       var tog=document.createElement("button");tog.className="zcTog";tog.setAttribute("aria-label","Toggle model in picker");
       tog.innerHTML="<i></i>";
-      if(window.favModels&&window.favModels.indexOf(key)!==-1)tog.classList.add("on");
+      var favs=(window.ZC&&window.ZC.getFavs())||[];
+      if(favs.indexOf(key)!==-1)tog.classList.add("on");
       tog.addEventListener("click",function(){
-        if(typeof window.toggleFavModel==="function")window.toggleFavModel(key);
+        if(window.ZC&&typeof window.ZC.toggleFavModel==="function")window.ZC.toggleFavModel(key);
         tog.classList.toggle("on");
       });
       row.appendChild(tog);box.appendChild(row);
     });
   });
   if(!any)box.appendChild(zcDemoBox("No models returned by the backend yet. Connect a provider first."));
+}
+
+/* The existing keybindings block belongs in Shortcuts, not Providers */
+function zcMoveKb(){
+  var kb=document.getElementById("ocKbSection");
+  var sc=document.getElementById("zcSec-shortcuts");
+  if(kb&&sc&&kb.parentNode!==sc){sc.appendChild(kb);}
 }
 
 /* Build the settings shell once, then keep body state in sync */
@@ -7129,6 +7142,9 @@ function zcBuildSettings(){
   mod.dataset.zcBuilt="1";
 
   var nav=document.createElement("div");nav.className="zcSetNav";
+  var navHead=document.createElement("div");navHead.className="zcSetNavHead";
+  navHead.innerHTML="<img src=\"/assets/favicon.svg\" alt=\"\"><span>Z-Evo Editor</span>";
+  nav.appendChild(navHead);
   var main=document.createElement("div");main.className="zcSetMain";
   var sections={};
 
@@ -7154,9 +7170,6 @@ function zcBuildSettings(){
   sections.notifications=notSec;
 
   var scSec=zcSectionShell("shortcuts","Shortcuts","Keyboard shortcuts and keybindings.");
-  scSec.appendChild(zcActRow("View and customize keybindings","Open shortcuts",function(){
-    var b=document.getElementById("ocKbBtn");if(b)b.click();
-  }));
   sections.shortcuts=scSec;
 
   /* Models section renders on first open */
@@ -7185,15 +7198,17 @@ function zcBuildSettings(){
     nav.querySelectorAll(".zcSetNavItem").forEach(function(n){n.classList.toggle("active",n.dataset.sec===id);});
     main.querySelectorAll(".zcSetSection").forEach(function(s){s.classList.toggle("active",s.id==="zcSec-"+id);});
     if(id==="models"){
-      if(typeof window.loadP==="function"){window.loadP(function(){zcRenderModels(modBox);});}
+      if(window.ZC&&typeof window.ZC.loadP==="function"){window.ZC.loadP(function(){zcRenderModels(modBox);});}
       else zcRenderModels(modBox);
+      setTimeout(function(){if(modBox.textContent.indexOf("Loading")===0)zcRenderModels(modBox);},1500);
     }
-    if(id==="server"&&typeof window.api==="function"){
+    if(id==="server"&&window.ZC&&typeof window.ZC.api==="function"){
       srvPre.textContent="Loading...";
-      window.api("status",null,function(e,d){
+      window.ZC.api("status",null,function(e,d){
         srvPre.textContent=e?"Status unavailable.":JSON.stringify(d,null,2);
       });
     }
+    zcMoveKb();
   }
 
   ZC_SECTIONS.forEach(function(g){
@@ -7216,7 +7231,7 @@ function zcWatchSettings(){
   function sync(){
     var open=mod.classList.contains("open");
     document.body.classList.toggle("zcSetOpen",open);
-    if(open)zcBuildSettings();
+    if(open){zcBuildSettings();zcMoveKb();}
   }
   new MutationObserver(sync).observe(mod,{attributes:true,attributeFilter:["class"]});
   sync();
