@@ -792,38 +792,110 @@ body{font-family:var(--sans);font-size:14px;background:var(--bg);color:var(--t1)
 	.ocHr .ocBtnTxt{display:none}
 }
 
-/* ===== Z-Evo Editor v4 design layer ===== */
+/* ===== Z-Evo Editor v4 design system =====
+   Pixel spec: docs/REDESIGN-PLAN.md. Overrides only; every selector the
+   application JS uses keeps its name and behaviour. */
 
-/* Tokens: file panel width, calmer radii */
-:root{--rsb:432px;--r:12px;--rS:8px}
+/* Tokens (light) */
+:root{
+  --bg:#ffffff;--bgS:#ffffff;--bgSs:#fbfbfb;--bgC:#f5f5f5;--bgW:#fbfbfb;
+  --t1:#171717;--t2:#525252;--t3:#a3a3a3;--t4:#a3a3a3;
+  --p:#2563eb;--pH:#1d4ed8;--pT:#2563eb;--s:#2563eb;
+  --bd:#e7e7e7;--bd2:#d4d4d4;--bd3:#f0f0f0;--in:#ffffff;
+  --ok:#16a34a;--err:#dc2626;
+  --sb:248px;--rsb:432px;--hh:46px;--r:10px;--rS:7px;
+  --sh:0 1px 3px rgba(0,0,0,.05);--shM:0 4px 16px rgba(0,0,0,.08);--shL:0 12px 40px rgba(0,0,0,.14);
+}
+/* Tokens (dark): same metrics, dark surfaces */
+[data-cs="dark"]{
+  --bg:#141414;--bgS:#1c1c1c;--bgSs:#1a1a1a;--bgC:#262626;--bgW:#1a1a1a;
+  --t1:#f5f5f5;--t2:#a3a3a3;--t3:#737373;--t4:#737373;
+  --bd:#2e2e2e;--bd2:#404040;--bd3:#262626;--in:#1c1c1c;
+}
+body{font-size:13px}
 
-/* File-view panel: hidden until its toggle is clicked (large screens).
-   Narrow screens keep the existing drawer behaviour. */
+/* Header: 46px bar */
+.ocH{height:var(--hh);padding:0 14px;gap:10px}
+.ocIb{width:30px;height:30px;border-radius:7px}
+.ocSel{height:30px;border-radius:7px;font-size:12.5px}
+
+/* Sidebar: 248px, wordmark, nav rows, recent list, footer */
+.ocSb{background:var(--bgSs);padding:0}
+.zcWordmark{height:52px;flex:0 0 52px;display:flex;align-items:center;gap:9px;padding:0 14px}
+.zcWordmark img{width:30px;height:30px;display:block}
+.zcWordmark .zcWmT{font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--t1)}
+.zcWordmark .zcWmT span{color:var(--p)}
+.ocSbNew{padding:2px 12px 4px}
+.ocSbNewBtn{width:100%;justify-content:flex-start;background:transparent !important;color:var(--t1) !important;border:none;box-shadow:none !important;height:32px;padding:0 8px;font-size:13px;font-weight:500;border-radius:6px;gap:10px}
+.ocSbNewBtn:hover{background:var(--bgC)}
+.zcNavRow{display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;margin:0 12px;font-size:13px;color:var(--t1);border-radius:6px;cursor:pointer;background:none;border:none;width:calc(100% - 24px);text-align:left;font-family:var(--sans)}
+.zcNavRow:hover{background:var(--bgC)}
+.zcNavRow .zcNavIc{width:15px;text-align:center;color:var(--t2);font-size:12px;flex:0 0 15px}
+.zcSecLabel{font-size:11px;color:var(--t3);margin:14px 20px 6px}
+.ocSbSearch{margin:6px 12px}
+.ocSbSearchIn{height:32px;border-radius:7px;font-size:12.5px}
+.ocSbL{padding:0 12px}
+.ocSbF{border-top:1px solid var(--bd);padding:10px 12px;gap:4px}
+.zcSbLogo{width:20px;height:20px;display:block;flex-shrink:0}
+.zcSbDemo{display:flex;align-items:center;gap:10px;height:32px;padding:0 8px;margin:0 12px;font-size:13px;color:var(--t3);border-radius:6px;cursor:not-allowed}
+.zcSbDemo .zcDemoTag{margin-left:auto;font-size:9px;letter-spacing:.06em;border:1px solid var(--bd2);border-radius:4px;padding:2px 6px;color:var(--t3)}
+
+/* Stream: 22/26 padding, 13px text */
+.ocCi{max-width:880px;padding:22px 26px}
+.ocMsg{padding:10px 0;gap:10px}
+.ocMsg.u .ocMbb{font-size:13px;border-radius:10px;border-bottom-right-radius:4px;padding:9px 13px}
+.ocMd{font-size:13px;line-height:1.65}
+.ocMd h1,.ocMd h2,.ocMd h3{font-size:13px;font-weight:700}
+
+/* Thinking panel: separate from the answer */
+.ocReason{border:1px solid var(--bd);background:var(--bgSs);border-radius:10px;padding:11px 14px;margin:0 0 14px;font-style:normal}
+.ocReason>span{font-size:12px;font-weight:600;color:var(--t2);letter-spacing:0;text-transform:none}
+.ocReasonB{font-style:normal;font-family:var(--mono);font-size:11px;line-height:1.85;color:var(--t2);margin-top:8px}
+
+/* Tool blocks and file badges */
+.ocToolB,.ocTool{border-radius:10px}
+.ocFilesB{border-radius:6px;font-size:11px}
+
+/* Composer: radius 12, green send */
+.ocIA{padding:0 26px 12px}
+.ocIW{border:1px solid var(--bd);border-radius:12px;background:var(--bgS);padding:6px 8px}
+.ocIn{font-size:13px;padding:9px 8px;min-height:38px}
+.ocSn{width:32px;height:32px;flex:0 0 32px;border-radius:8px;background:var(--ok) !important;color:#fff !important;box-shadow:none !important}
+.ocSn:hover{background:#15803d !important}
+.ocChips{margin-top:8px;gap:6px}
+.ocChip{font-size:11px;border-radius:99px;padding:3px 9px}
+
+/* Status bar: 32px, 11px */
+.ocSt{min-height:32px;font-size:11px;padding:0 16px;gap:16px}
+.ocCtxBar{width:110px;height:4px}
+
+/* File-view panel: 432px, toggle-opened on large screens */
 @container oc (min-width:1101px){
   .ocRsb{display:none}
   .ocRsb.open{display:flex}
   .ocTogRsb{display:inline-flex !important}
 }
+.ocRsb{border-left:1px solid var(--bd);background:var(--bgS)}
+.ocCard{border:1px solid var(--bd);border-radius:10px;background:var(--bgS)}
+.ocDiffL{font-family:var(--mono);font-size:11px;line-height:1.75;padding:1px 14px}
+.ocDiffL.add{background:#e9f9ef;color:#14532d}
+.ocDiffL.del{background:#fdecec;color:#7f1d1d}
+[data-cs="dark"] .ocDiffL.add{background:rgba(22,163,74,.14);color:#86efac}
+[data-cs="dark"] .ocDiffL.del{background:rgba(220,38,38,.14);color:#fca5a5}
+.ocDiffL.ctx{color:var(--t2)}
 
-/* Thinking panel: reasoning stays visually separate from the answer */
-.ocReason{border:1px solid var(--bd);border-left:3px solid var(--p);background:var(--bgSs);border-radius:var(--rS);padding:8px 12px;margin:8px 0;font-style:normal}
-.ocReason>span{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t2)}
-.ocReasonB{font-style:normal;font-family:var(--mono);font-size:11.5px}
-
-/* Sidebar footer logo (beside Settings) */
-.zcSbLogo{width:22px;height:22px;display:block;flex-shrink:0}
-
-/* Sidebar demo nav item (feature not in backend yet) */
-.zcSbDemo{display:flex;align-items:center;gap:10px;padding:7px 10px;margin:2px 8px;font-size:13px;color:var(--t4);border-radius:var(--rS);cursor:not-allowed}
-.zcSbDemo .zcDemoTag{margin-left:auto;font-size:9px;letter-spacing:.06em;border:1px solid var(--bd2);border-radius:4px;padding:2px 6px;color:var(--t3)}
+/* Buttons and modals */
+.ocB{border-radius:7px;font-size:12.5px}
+.ocMoB{border-radius:10px}
+.ocPermB,.ocQB{border-radius:10px}
 
 /* Settings: full-screen surface; homepage hidden while open */
 body.zcSetOpen #oc{display:none}
 #ocSetMod.open .ocMoB{width:100vw;height:100vh;max-width:none;max-height:none;border-radius:0;border:none;display:flex;flex-direction:column;overflow:hidden}
 #ocSetMod .ocMoBd{display:flex;flex:1;min-height:0;padding:0;overflow:hidden}
 .zcSetNav{width:262px;flex:0 0 262px;border-right:1px solid var(--bd);padding:16px 12px;overflow-y:auto;background:var(--bgSs)}
-.zcSetNavSec{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--t4);margin:14px 8px 6px}
-.zcSetNavItem{display:flex;align-items:center;gap:10px;padding:8px;font-size:13px;color:var(--t2);border-radius:var(--rS);cursor:pointer}
+.zcSetNavSec{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin:14px 8px 6px}
+.zcSetNavItem{display:flex;align-items:center;gap:10px;padding:8px;font-size:13px;color:var(--t2);border-radius:7px;cursor:pointer}
 .zcSetNavItem:hover{background:var(--bgC);color:var(--t1)}
 .zcSetNavItem.active{background:var(--bgC);color:var(--t1);font-weight:600}
 .zcSetMain{flex:1;overflow-y:auto;padding:24px 32px}
@@ -831,12 +903,11 @@ body.zcSetOpen #oc{display:none}
 .zcSetSection.active{display:block}
 .zcSetSection h4{font-size:16px;font-weight:700;margin-bottom:6px}
 .zcSetSection .zcSub{font-size:12.5px;color:var(--t2);margin-bottom:16px}
-
 .zcSetNavHead{display:flex;align-items:center;gap:9px;padding:2px 8px 14px;font-size:13px;font-weight:700}
 .zcSetNavHead img{width:26px;height:26px;display:block}
 
 /* Demo placeholder for settings sections without backend support */
-.zcDemo{border:1px dashed var(--bd2);border-radius:var(--rS);padding:16px;color:var(--t3);font-size:12.5px;line-height:1.7}
+.zcDemo{border:1px dashed var(--bd2);border-radius:10px;padding:16px;color:var(--t2);font-size:12.5px;line-height:1.7}
 
 /* Models section rows and toggles */
 .zcModelRow{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid var(--bd3)}
@@ -851,6 +922,16 @@ body.zcSetOpen #oc{display:none}
 .zcActRow{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--bd3);font-size:13px}
 .zcActRow .zcActBtn{margin-left:auto}
 .zcStatPre{font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--t2);white-space:pre-wrap;word-break:break-word}
+
+/* Mobile polish on top of the existing container queries */
+@container oc (max-width:768px){
+  .ocCi{padding:14px 14px}
+  .ocIA{padding:0 12px 10px}
+  .ocSt{padding:0 12px;gap:10px;overflow-x:auto;white-space:nowrap}
+  .zcSetNav{width:100%;flex:none;border-right:none;border-bottom:1px solid var(--bd);max-height:38vh}
+  #ocSetMod .ocMoBd{flex-direction:column}
+  .zcSetMain{padding:18px 16px}
+}
 
 </style>
 </head>
@@ -7043,6 +7124,25 @@ function zcSidebar(){
     img.className="zcSbLogo";img.src="/assets/favicon.svg";img.alt="Z-Evo Editor";
     foot.insertBefore(img,foot.firstChild);
   }
+  var sb=document.getElementById("ocSb");
+  if(sb&&!sb.querySelector(".zcWordmark")){
+    var wm=document.createElement("div");wm.className="zcWordmark";
+    wm.innerHTML="<img src=\"/assets/favicon.svg\" alt=\"\"><span class=\"zcWmT\">Z-Evo <span>Editor</span></span>";
+    sb.insertBefore(wm,sb.firstChild);
+    var projRow=document.createElement("button");projRow.className="zcNavRow";projRow.type="button";
+    projRow.innerHTML="<span class=\"zcNavIc\">&#9656;</span>Projects";
+    projRow.addEventListener("click",function(){var b=document.getElementById("ocProjBtn");if(b)b.click();});
+    var searchRow=document.createElement("button");searchRow.className="zcNavRow";searchRow.type="button";
+    searchRow.innerHTML="<span class=\"zcNavIc\">&#8981;</span>Search";
+    searchRow.addEventListener("click",function(){var i=document.getElementById("ocSbSearchIn");if(i)i.focus();});
+    var newWrap=sb.querySelector(".ocSbNew");
+    if(newWrap){newWrap.after(searchRow);newWrap.after(projRow);}
+    var list=document.getElementById("ocSL");
+    if(list){
+      var lab=document.createElement("div");lab.className="zcSecLabel";lab.textContent="Recent conversations";
+      list.before(lab);
+    }
+  }
   var list=document.getElementById("ocSL");
   if(list&&!document.getElementById("zcDiscussion")){
     var item=document.createElement("div");
@@ -7198,8 +7298,8 @@ function zcBuildSettings(){
     nav.querySelectorAll(".zcSetNavItem").forEach(function(n){n.classList.toggle("active",n.dataset.sec===id);});
     main.querySelectorAll(".zcSetSection").forEach(function(s){s.classList.toggle("active",s.id==="zcSec-"+id);});
     if(id==="models"){
+      zcRenderModels(modBox);
       if(window.ZC&&typeof window.ZC.loadP==="function"){window.ZC.loadP(function(){zcRenderModels(modBox);});}
-      else zcRenderModels(modBox);
       setTimeout(function(){if(modBox.textContent.indexOf("Loading")===0)zcRenderModels(modBox);},1500);
     }
     if(id==="server"&&window.ZC&&typeof window.ZC.api==="function"){
