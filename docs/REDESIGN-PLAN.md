@@ -134,3 +134,20 @@ Honest scope notes: the header keeps the app's functional controls
 modal (file panel shows modified-files + context cards); What changed /
 Checks cards come from assistant markdown, not a structured backend
 payload (gap #2); Discussion remains a marked demo (gap #3).
+
+
+## Fresh rewrite (2026-12-02, supersedes the design-layer approach)
+
+Sahon rejected the design-system layer as makeup on the old client and
+ordered a fresh write from his screenshots, logic kept. Done:
+`app/index.live.php` rewritten from scratch (1,485 lines; previous client
+kept as `app/index.legacy.php`). Same backend contract: XHR bridge
+actions, SSE stream events, permission/question flows, favorites,
+changes/diff, projects via URL param. Verified headless with stubbed
+bridge: 33/33 PASS (sessions, streaming reasoning+answer+tools,
+permission modal, question card, file panel + diff Unified/Split,
+settings full-screen + models toggle, theme, mobile 390 drawer).
+Screenshots: docs/canvas/fresh-*.png. Remaining honest gaps: branch
+name not provided by backend; What changed/Checks come from assistant
+markdown; Discussion + prompts/skills/memory sections are marked demos;
+wordmark uses favicon.svg + text (PNG wordmark cannot ride snapshot push).
